@@ -16,7 +16,7 @@ class TypedContainer(Generic[T]):
 
     def __init__(self) -> None:
         # TODO: set up your internal storage (e.g. a dict).
-        raise NotImplementedError
+        self._data = {}
 
     def set(self, key: str, value: T) -> None:
         """
@@ -25,8 +25,9 @@ class TypedContainer(Generic[T]):
         Must raise TypeError immediately if `key` is not a str --
         no silent coercion. See Part A, Question 3, for why.
         """
-        # TODO
-        raise NotImplementedError
+        if not isinstance(key, str):
+            raise TypeError(f"Key must be a str, got {type(key).__name__}")
+        self._data[key] = value
 
     def get(self, key: str) -> T:
         """
@@ -34,13 +35,16 @@ class TypedContainer(Generic[T]):
 
         Must raise TypeError immediately if `key` is not a str.
         """
-        # TODO
-        raise NotImplementedError
+        if not isinstance(key, str):
+            raise TypeError(f"Key must be a str, got {type(key).__name__}")
+        return self._data[key]
 
     def __contains__(self, key: str) -> bool:
-        # TODO: support the `in` operator.
-        raise NotImplementedError
+        """Support the 'in' operator with runtime string type checking."""
+        if not isinstance(key, str):
+            raise TypeError(f"Key must be a str, got {type(key).__name__}")
+        return key in self._data
 
     def __len__(self) -> int:
-        # TODO: support len(container).
-        raise NotImplementedError
+        """Support len(container)."""
+        return len(self._data)
